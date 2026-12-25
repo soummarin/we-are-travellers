@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ocean Deep — Independent Editorial Travel Journal Palette
+   Dark:  #091a2e deep ocean navy, #112840 midnight blue, #2e7b94 ocean blue, #6ad1c5 soft mint, #f5f1e8 warm ivory
+   Light: #f6f2ea warm ivory paper, #fcfbf8 crisp card, #0b213b deep navy ink, #176063 deep ocean-mint accent */
+
+@layer base {
+  :root,
+  .dark {
+    color-scheme: dark;
+
+    --background: 213 68% 11%;
+    --foreground: 40 33% 94%;
+
+    --card: 211 58% 16%;
+    --card-foreground: 40 33% 94%;
+
+    --popover: 212 64% 13%;
+    --popover-foreground: 40 33% 94%;
+
+    --primary: 173 51% 61%;
+    --primary-foreground: 213 68% 11%;
+
+    --secondary: 196 52% 33%;
+    --secondary-foreground: 40 33% 94%;
+
+    --muted: 211 45% 20%;
+    --muted-foreground: 198 28% 75%;
+
+    --accent: 196 52% 30%;
+    --accent-foreground: 40 33% 94%;
+
+    --destructive: 0 72% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 208 38% 26%;
+    --input: 208 38% 32%;
+    --ring: 173 51% 61%;
+
+    --radius: 0.75rem;
+
+    --ocean-deep: 213 68% 11%;
+    --ocean-mid: 211 58% 16%;
+    --ocean-teal: 196 52% 45%;
+    --ocean-mint: 173 51% 61%;
+    --ocean-ivory: 40 33% 94%;
+
+    /* Theme-invariant photographic overlay tokens */
+    --scrim: 213 68% 8%;
+    --on-scrim: 40 33% 95%;
+    --on-scrim-muted: 198 30% 82%;
+    --on-scrim-accent: 173 55% 68%;
+  }
+
+  .light {
+    color-scheme: light;
+
+    --background: 39 36% 95%;
+    --foreground: 213 68% 14%;
+
+    --card: 40 43% 98%;
+    --card-foreground: 213 68% 14%;
+
+    --popover: 40 43% 98%;
+    --popover-foreground: 213 68% 14%;
+
+    --primary: 184 62% 24%;
+    --primary-foreground: 40 43% 98%;
+
+    --secondary: 203 44% 89%;
+    --secondary-foreground: 213 68% 14%;
+
+    --muted: 39 24% 89%;
+    --muted-foreground: 212 32% 33%;
+
+    --accent: 175 40% 88%;
+    --accent-foreground: 213 68% 14%;
+
+    --destructive: 0 70% 44%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 39 22% 81%;
+    --input: 211 26% 52%;
+    --ring: 184 62% 24%;
+
+    --ocean-deep: 39 36% 95%;
+    --ocean-mid: 39 26% 91%;
+    --ocean-teal: 196 60% 29%;
+    --ocean-mint: 180 65% 25%;
+    --ocean-ivory: 40 33% 94%;
+
+    /* Photo overlays stay deep navy with warm ivory text in both themes */
+    --scrim: 213 68% 9%;
+    --on-scrim: 40 33% 95%;
+    --on-scrim-muted: 198 30% 82%;
+    --on-scrim-accent: 173 55% 68%;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    accent-color: hsl(var(--primary));
+    scrollbar-color: hsl(var(--border)) transparent;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h4, h5, h6 {
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+/* Accessible visually hidden & skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 8px 24px hsl(var(--scrim) / 0.35);
+}
+
+.skip-link:not(:focus-visible) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Semantic <progress> spinner per Modern Web Guidance */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 158deg;
+}
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , wat-progress-dash 2.4s ease-in-out infinite;
+}
+
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --size: 2.5rem;
+  --thickness: 3px;
+  --spinner-color: hsl(var(--primary));
+  --track-color: hsl(var(--border));
+  --_used-spinner-duration: 1.2s;
+
+  position: relative;
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+  animation:
+    wat-progress-spin var(--_used-spinner-duration) linear infinite
+    var(--progress-dash-animation, );
+}
+
+@supports (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    --clip-boundary: calc(100% - var(--thickness) * 2);
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black calc(var(--clip-boundary) + 1px)
+    );
+    border: 0;
+  }
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar,
+progress.loading-spinner:indeterminate::-webkit-progress-value,
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+@media (forced-colors: active) {
+  progress.loading-spinner:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+}
+
+@keyframes wat-progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes wat-progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 8deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 345deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 368deg;
+  }
+}
+
+/* Native modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Post-interaction form validation styling */
+.wat-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: hsl(var(--destructive));
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+
+  .editorial-dropcap::first-letter {
+    font-family: 'Newsreader', Georgia, serif;
+    float: left;
+    font-size: 3.35rem;
+    line-height: 0.85;
+    padding-right: 0.28rem;
+    padding-top: 0.22rem;
+    font-weight: 600;
+    color: hsl(var(--primary));
+  }
+
+  .bg-ocean-deep { background-color: hsl(var(--ocean-deep)); }
+  .bg-ocean-mid { background-color: hsl(var(--ocean-mid)); }
+  .bg-ocean-teal { background-color: hsl(var(--ocean-teal)); }
+  .bg-ocean-mint { background-color: hsl(var(--ocean-mint)); }
+  .text-ocean-mint { color: hsl(var(--ocean-mint)); }
+  .text-ocean-teal { color: hsl(var(--ocean-teal)); }
+  .border-ocean-teal { border-color: hsl(var(--ocean-teal)); }
+  .border-ocean-mint { border-color: hsl(var(--ocean-mint)); }
+
+  .photo-scrim-bottom {
+    background: linear-gradient(
+      to top,
+      hsl(var(--scrim) / 0.92) 0%,
+      hsl(var(--scrim) / 0.56) 45%,
+      hsl(var(--scrim) / 0.14) 100%
+    );
+  }
+
+  .photo-scrim-hero {
+    background: linear-gradient(
+      to top,
+      hsl(var(--scrim) / 0.94) 0%,
+      hsl(var(--scrim) / 0.58) 50%,
+      hsl(var(--scrim) / 0.32) 100%
+    );
+  }
+}

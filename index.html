@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var stored = null;
+        try {
+          stored = localStorage.getItem("wat-theme");
+        } catch (e) {}
+        var prefersLight =
+          typeof window !== "undefined" &&
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: light)").matches;
+        var active =
+          stored === "dark" || stored === "light"
+            ? stored
+            : prefersLight
+              ? "light"
+              : "dark";
+        root.classList.remove("light", "dark");
+        root.classList.add(active);
+        root.dataset.theme = active;
+        if (meta) {
+          meta.setAttribute("content", stored === "dark" || stored === "light" ? stored : "light dark");
+        }
+      })();
+    </script>
+    <title>We Are Travellers</title>
+    <meta name="author" content="We Are Travellers" />
+    <meta name="theme-color" content="#091a2e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "We Are Travellers",
+        "url": "https://wearetravellers.com",
+        "logo": "https://wearetravellers.com/favicon.svg",
+        "sameAs": []
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
