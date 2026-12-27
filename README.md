@@ -18,17 +18,7 @@ We Are Travellers is a fictional travel publication and frontend engineering por
 
 ## Preview
 
-No homepage screenshot is currently committed in the repository (`public/images/og-cover.jpg` is a photographic Open Graph cover image rather than an interface capture).
-
-**Recommended asset location:** `docs/screenshots/homepage-desktop.png` (kept outside `public/` so documentation assets are not bundled into production builds).
-
-<!--
-Once a homepage capture is saved at docs/screenshots/homepage-desktop.png
-(for example, 1440x900 desktop viewport showing the hero, search card, and Ocean Deep palette),
-replace this comment with:
-
-![We Are Travellers editorial homepage in dark Ocean Deep theme](docs/screenshots/homepage-desktop.png)
--->
+![Home, destinations, routes and shop pages](docs/demo/demo.gif)
 
 ---
 
